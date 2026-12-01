@@ -69,10 +69,19 @@ The source code is written in Spanish.
 This project was developed for educational purposes
 and is not intended for production use.
 
+## Contributors
+
+This project was developed collaboratively by three students.
+
+- [Javier-g1t](https://github.com/Javier-g1t)
+- [fish-with-one-salad](https://github.com/fish-with-one-salad)
+- Additional team member (not publicly listed).
+
+
 ## Business Process Modeling
 
 BPMN diagram illustrating the reservation workflow,
 including package selection, data validation,
 confirmation and database registration.
 
-![Reservation Process](docs/reservation-process.png)
+![Reservation Process](docs/Viajes_aventura.png)
