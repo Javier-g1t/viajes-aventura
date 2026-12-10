@@ -1,5 +1,6 @@
-
+#correr en el terminal antes de
 #source myenv/bin/activate
+#leo qhen problemas con linux 
 
 import getpass
 import sys
@@ -207,7 +208,8 @@ def eliminar_rol(db):
     else:
         print('No se pudo eliminar el rol (¿hay usuarios que lo tienen asignado?).')
 
-#===== GESTIÓN PERMISOS ======
+#========================================================================== GESTIÓN PERMISOS ==========================================================================
+
 #==============================
 #      LISTAR PERMISOS
 #==============================
@@ -293,6 +295,8 @@ def eliminar_permiso(db):
     else:
         print('No se pudo eliminar el permiso.')
 
+#========================================================================== INGRESO PERMISOS Y ROLES ==========================================================================
+
 #======================================
 #       INGRESO ROLES Y PERMISOS
 #======================================
@@ -344,9 +348,10 @@ def ingreso_roles_y_permisos(db):
 
     print('Roles y permisos base cargados.')
 
+#========================================================================== CONFIGURACIÓN USUARIO ==========================================================================
 
 #===============================
-#       CONFIGURACIÓN USUARIO
+#       CONFIGURACIÓN
 #===============================
 
 MIN__nombre_usuario = 4
@@ -534,6 +539,7 @@ def iniciar_sesion(usuario):
     # a guardar_cambios() internamente cada vez que actualiza intentos/bloqueo/acceso
 
     if autenticado:
+        print("             ")
         print(f"Bienvenido, {usuario._nombre_usuario}.")
         return usuario
     
@@ -614,6 +620,8 @@ def requiere_permiso(usuario, nombre_permiso):
         f'--------------------------------------------'
     )
     return False
+
+#========================================================================== GESTIÓN USUARIO ==========================================================================
 
 #=======================================
 #           LISTAR USUARIOS
@@ -780,6 +788,8 @@ def revocar_rol_usuario(db):
     else:
         print('El usuario no tenía ese rol.')
 
+#========================================================================== GESTIÓN DESTINOS ==========================================================================
+
 #===============================
 #       PEDIR OBLIGATORIO
 #===============================
@@ -905,8 +915,8 @@ def buscar_destino_disponible(db):
 #       BUSCAR DESTINO A MODIFICAR
 #=========================================
 
-def elegir_destino(db, solo_activos = True):
-    estado = True if solo_activos else False
+def elegir_destino(db, solo_activos = False):
+    estado = True if solo_activos else None
     destinos = Destino.listar_destinos(db, estado)
     if not destinos:
         print('No hay destinos disponibles.')
@@ -1367,7 +1377,7 @@ def actualizar_fecha_fin(db):
 def consultar_costo_paquete(db):
     print('\n--- CONSULTAR COSTO DE PAQUETE ---')
 
-    paquetes = PaqueteTuristico.listar_todos(db)   
+    paquetes = PaqueteTuristico.listar_todos(db)   # o listar_disponibles, según tengas
 
     if not paquetes:
         print('No hay paquetes registrados.')
@@ -1438,6 +1448,8 @@ def remover_paquete(db):
         print('Paquete eliminado.')
     else:
         print('No se pudo eliminar el paquete.')
+
+#========================================================================== GESTIÓN RESERVA ==========================================================================
 
 #===============================
 #       CREAR RESERVA
@@ -1642,6 +1654,10 @@ def modificar_estado_reserva(db, usuario):
         reserva._estado_reserva = estado_anterior
         print('No se pudo actualizar estado.')
 
+#====================================================================================================================================================
+#========================================================================== MENÚS ===================================================================
+#====================================================================================================================================================
+
 #===============================
 #       MENÚ PRINCIPAL
 #===============================
@@ -1658,10 +1674,13 @@ def elegir_opcion(titulo, opciones, texto_salida = 'Volver al Menú Principal'):
     print("============================")
 
     opcion = input('Seleccione una opción: ').strip()
+    print("             ")
     if opcion == '0':
+        print("             ")
         return SALIR
     if opcion.isdigit() and 1 <= int(opcion) <= len(opciones):
         return opciones[int(opcion) - 1][1]
+    
 
     print("Opción inválida.")
     return None
@@ -1804,6 +1823,7 @@ def gestionar_roles(usuario, db):
             eliminar_rol(db)
 
     elif opcion == '0':
+        print("             ")
         return None
 
     else:
@@ -1836,6 +1856,7 @@ def gestionar_permisos(usuario, db):
             eliminar_permiso(db)
 
     elif opcion == '0':
+        print("             ")
         return None
 
     else:
@@ -1916,7 +1937,8 @@ def gestionar_reservas(usuario, db):
 
 def main():
     db = Conexion() 
- 
+    #SOLO PRIMERA VEZ DESPUES COMENTAR 
+    #ingreso_roles_y_permisos(db) #<<<<<<<<<<<<<<<<< 
     desactivados = PaqueteTuristico.desactivar_vencidos(db)
     if desactivados:
         print(f"Se desactivaron {desactivados} paquete(s) vencido(s).") 
